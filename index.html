@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en-CA" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Get 5 Stars — Turn happy customers into 5‑star Google reviews in 90 minutes</title>
+  <meta name="description" content="QR review cards + AI-drafted email replies + a nightly digest. Flat $500 CAD. Toronto-based, done in one session." />
+  <meta id="theme-color" name="theme-color" content="#0b0b0b" />
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:title" content="Get 5 Stars — Reviews on Autopilot" />
+  <meta property="og:description" content="QR review cards + AI-drafted replies by email + nightly digest. $500 CAD, done in 90 minutes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://get5stars.ca" />
+  <meta property="og:image" content="https://get5stars.ca/og-preview.png" />
+
+  <style>
+    /* Modern minimalist system — Apple HIG + Laws of UX */
+
+    /* Spacing / misc */
+    :root { --space-1: 8px; --space-2: 12px; --space-3: 16px; --space-4: 20px; --space-5: 24px; --space-6: 32px; --space-7: 40px; --space-8: 56px; --space-9: 72px; --radius: 16px; --shadow: 0 8px 40px rgba(0,0,0,.18); --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+
+    /* Color tokens: light/dark + auto (system) */
+    :root { /* light default */
+      --bg:#ffffff; --card:#ffffff; --elev:#f7f7f7; --text:#0a0a0a; --muted:#475569; --line:#e5e7eb; --accent:#c7a24b; --accent-ink:#111; --focus:#3b82f6;
+    }
+    @media (prefers-color-scheme: dark) { :root { /* dark if user prefers and no manual toggle */
+      --bg:#0b0b0b; --card:#121212; --elev:#161616; --text:#f5f5f5; --muted:#a3aab8; --line:#232323; --accent:#d2b25b; --accent-ink:#0b0b0b; --focus:#3b82f6;
+    }}
+    /* Manual override */
+    :root[data-theme="light"] { --bg:#ffffff; --card:#ffffff; --elev:#f7f7f7; --text:#0a0a0a; --muted:#475569; --line:#e5e7eb; --accent:#c7a24b; --accent-ink:#111; }
+    :root[data-theme="dark"]  { --bg:#0b0b0b; --card:#121212; --elev:#161616; --text:#f5f5f5; --muted:#a3aab8; --line:#232323; --accent:#d2b25b; --accent-ink:#0b0b0b; }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,system-ui,sans-serif; color:var(--text); background:radial-gradient(1200px 600px at 10% -10%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 40%), var(--bg);} 
+    .container{width:min(960px,92%); margin:0 auto}
+
+    /* A11y */
+    .skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:var(--space-3);top:var(--space-3);width:auto;height:auto;background:#fff;color:#000;padding:var(--space-2) var(--space-3);border-radius:12px}
+
+    /* Header */
+    header{position:sticky; top:0; backdrop-filter:saturate(160%) blur(8px); background:color-mix(in oklab, var(--bg) 70%, transparent); border-bottom:1px solid var(--line); z-index:10}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .logo{display:inline-flex; gap:10px; align-items:center; text-decoration:none; color:var(--text); font-weight:800; letter-spacing:.2px}
+    .mark{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--text);color:var(--accent-ink)}
+    .nav a{color:var(--text); text-decoration:none; margin-left:16px}
+    .nav a:focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:10px}
+
+    /* Icon button for theme toggle */
+    .iconbtn{display:inline-grid; place-items:center; width:44px; height:44px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--text); cursor:pointer}
+    .iconbtn:hover{background:var(--elev)}
+    .iconbtn:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
+    .iconbtn svg{width:20px;height:20px}
+
+    /* Buttons — ≥44px, strong contrast */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;min-height:44px;min-width:44px;border-radius:14px;border:1px solid transparent;background:var(--text);color:var(--accent-ink);font-weight:800;letter-spacing:.2px;text-decoration:none}
+    .btn:hover{filter:brightness(.95)}
+    .btn.gold{background:var(--accent);color:var(--accent-ink)}
+    .btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+
+    /* Hero */
+    .hero{padding:var(--space-9) 0 var(--space-7)}
+    .eyebrow{color:var(--accent); text-transform:uppercase; letter-spacing:.3px; font-weight:700; font-size:12px}
+    h1{font-size:clamp(32px,5vw,56px); line-height:1.08; margin:10px 0 8px; letter-spacing:-.4px}
+    .lead{font-size:clamp(16px,2.2vw,19px); color:var(--muted); max-width:62ch; margin:0 0 var(--space-3)}
+
+    /* Split hero layout */
+    .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:var(--space-6)}
+    @media (max-width: 900px){ .hero-grid{grid-template-columns:1fr; gap:var(--space-4)} }
+
+    /* Mock email card (tech feel) */
+    .mock{background:linear-gradient(180deg, var(--elev), var(--card)); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:var(--space-4)}
+    .mock .bar{display:flex; gap:8px; margin-bottom:14px}
+    .dot{width:10px;height:10px;border-radius:999px;background:#ef4444}
+    .dot:nth-child(2){background:#f59e0b}
+    .dot:nth-child(3){background:#10b981}
+    .mock pre{margin:0; white-space:pre-wrap; word-wrap:break-word; font-family:var(--mono); font-size:13px; color:color-mix(in oklab, var(--text) 84%, transparent)}
+    .chiprow{display:flex; gap:8px; flex-wrap:wrap; margin-top:var(--space-2)}
+    .chip{border:1px solid var(--line); padding:6px 10px; border-radius:999px; color:var(--muted); font-size:12px}
+
+    /* Feature cards */
+    section{padding:var(--space-8) 0; border-top:1px solid var(--line)}
+    .section-title{font-size:clamp(22px,3.4vw,34px); margin:0 0 8px}
+    .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-3)}
+    @media (max-width: 900px){ .grid3{grid-template-columns:1fr} }
+    .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px}
+    .card h3{margin:0 0 6px; font-size:18px}
+    .muted{color:var(--muted)}
+
+    /* Pipeline (diagram) */
+    .pipe{display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr; align-items:center; gap:10px; padding:18px; border:1px dashed var(--line); border-radius:16px; background:var(--elev)}
+    .pipe .pill{justify-self:center}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+
+    /* Pricing */
+    .pricewrap{display:grid; grid-template-columns:1fr; gap:18px}
+    .pricecard{background:var(--card); border:2px solid var(--text); border-radius:18px; padding:24px; box-shadow:var(--shadow)}
+    .price{font-size:clamp(28px,4.5vw,42px); font-weight:900}
+    .list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+    @media (max-width:800px){ .list{grid-template-columns:1fr} }
+
+    /* FAQ */
+    details{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px}
+    details+details{margin-top:10px}
+    summary{cursor:pointer; font-weight:700}
+
+    /* Footer */
+    footer{padding:var(--space-6) 0 var(--space-7); border-top:1px solid var(--line); color:var(--muted)}
+
+    @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header role="banner">
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="Get 5 Stars home"><span class="mark" aria-hidden="true">★</span><span>get5stars<span style="color:var(--accent)">.ca</span></span></a>
+      <nav aria-label="Primary" style="display:flex; align-items:center; gap:12px">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <button id="themeToggle" class="iconbtn" aria-label="Toggle light/dark mode" title="Toggle theme" aria-pressed="false">
+          <!-- sun/moon icon swaps via CSS class -->
+          <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg id="moonIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="#book" class="btn gold" aria-label="Book setup for $500 CAD">Book setup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Brampton • Local setup</p>
+          <h1>Modern reviews, minimal effort.</h1>
+          <p class="lead">We install a lightweight <strong>reviews flywheel</strong>: QR cards that drive Google reviews, <strong>AI‑drafted reply emails</strong> you can paste in seconds, and a <strong>nightly digest</strong>. All in one 90‑minute session.</p>
+          <div class="chiprow" aria-label="Key facts">
+            <span class="chip">90‑minute setup</span>
+            <span class="chip">Email‑only (no Slack)</span>
+            <span class="chip">50 QR cards included</span>
+            <span class="chip">Money‑back promise</span>
+          </div>
+          <div style="margin-top:var(--space-3); display:flex; gap:12px; flex-wrap:wrap">
+            <a class="btn gold" href="#book">Book the $500 setup</a>
+            <a class="btn ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+        <div class="mock" aria-label="Preview of draft-reply email">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<pre>Subject: Draft reply to your new Google review (★★★★★)
+To: owner@yourcafe.com
+
+Hi [Name],
+Here’s a polished reply you can paste:
+
+“Thank you so much for the 5‑star review! We’re thrilled you enjoyed your visit. If there’s anything else we can do, just let us know. — [Owner, Your Café]”
+
+Copy → get5stars.ca/copy?t=...
+Open Google Reviews → business.google.com/reviews
+</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">What you get</h2>
+        <div class="grid3">
+          <div class="card"><h3>QR review cards</h3><p class="muted">Clean, branded table cards that open the Google review composer in one tap. 50 included.</p></div>
+          <div class="card"><h3>Draft replies by email</h3><p class="muted">Every new review triggers a concise, on‑brand reply sent to your inbox. Click copy, paste, done.</p></div>
+          <div class="card"><h3>Nightly digest</h3><p class="muted">A short end‑of‑day email with counts, average stars, and any low‑star items to fix tomorrow.</p></div>
+        </div>
+        <div style="margin-top:var(--space-4)" class="pipe" aria-label="Process diagram">
+          <span class="pill">QR scan</span><span>→</span>
+          <span class="pill">Google review</span><span>→</span>
+          <span class="pill">Email draft</span><span>→</span>
+          <span class="pill">Owner posts</span><span>→</span>
+          <span class="pill">5‑star growth</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <div class="grid3">
+          <div class="card"><h3>1) 10‑min kickoff</h3><p class="muted">Tone, signature, and where to send emails.</p></div>
+          <div class="card"><h3>2) QR setup</h3><p class="muted">We generate your Google link and order 50 cards.</p></div>
+          <div class="card"><h3>3) Automate replies</h3><p class="muted">n8n watches for new reviews → sends you ready replies.</p></div>
+          <div class="card"><h3>4) Nightly summary</h3><p class="muted">Daily email with counts, average, and flags.</p></div>
+          <div class="card"><h3>5) Handoff</h3><p class="muted">Short SOP + 7‑day support. No extra software needed.</p></div>
+          <div class="card"><h3>Optional</h3><p class="muted">WhatsApp/Telegram alerts, multi‑location, monthly PDF.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <h2 class="section-title">Straightforward pricing</h2>
+        <div class="pricewrap">
+          <div class="pricecard" aria-labelledby="price-title">
+            <div id="price-title" class="price">$500 <small>CAD • one‑time</small></div>
+            <div class="list" style="margin-top:14px">
+              <ul style="margin:0; padding-left:18px">
+                <li>50 QR review cards (print included)</li>
+                <li>Draft replies by email for each new review</li>
+                <li>Nightly digest (last 24h)</li>
+              </ul>
+              <ul style="margin:0; padding-left:18px">
+                <li>60–90 minute live setup</li>
+                <li>Owner‑tone templates (warm or formal)</li>
+                <li>Simple SOP + 7‑day support</li>
+              </ul>
+            </div>
+            <div id="book" style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap">
+              <a class="btn gold" href="https://buy.stripe.com/REPLACE_WITH_YOUR_STRIPE_PAYMENT_LINK" target="_blank" rel="noopener" aria-label="Pay $500 CAD to book setup">Book the $500 setup</a>
+              <a class="btn ghost" href="mailto:hello@get5stars.ca?subject=Question%20about%20Get%205%20Stars" aria-label="Email us with a question">Ask a question</a>
+            </div>
+            <p class="muted" style="margin-top:10px; font-size:14px">Guarantee: If you don’t see clear review momentum within 30 days, we’ll optimize free or refund 50%.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">FAQ</h2>
+        <details><summary>Do I need any extra tools?</summary><p>Nope! This service runs on email. If you later want WhatsApp/Telegram, we can add it.</p></details>
+        <details><summary>What do you need from me?</summary><p>Your Google review link (we can generate it) and a quick mail forward for review notifications.</p></details>
+        <details><summary>How fast is the setup?</summary><p>Most installs take 60–90 minutes. You’ll see your first draft reply the same day.</p></details>
+        <details><summary>Privacy & data</summary><p>We log only review text, star rating, and the suggested reply. No customer emails or phone numbers.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between">
+      <div>© <span id="year"></span> get5stars.ca • Toronto, Ontario</div>
+      <div style="display:flex; gap:14px; align-items:center">
+        <a href="mailto:hello@get5stars.ca">hello@get5stars.ca</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://instagram.com/get.5stars" target="_blank" rel="noopener" aria-label="Open Instagram profile">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // remove no-js class
+    document.documentElement.classList.remove('no-js');
+
+    // Theme toggle with persistence (light/dark). Defaults to system.
+    const THEME_KEY = 'theme'; // 'light' | 'dark' | null (system)
+    const root = document.documentElement;
+    const metaTheme = document.querySelector('meta#theme-color');
+    const btn = document.getElementById('themeToggle');
+    const sun = document.getElementById('sunIcon');
+    const moon = document.getElementById('moonIcon');
+
+    function applyTheme(theme){
+      if(theme === 'light'){ root.setAttribute('data-theme','light'); btn?.setAttribute('aria-pressed','false'); sun.style.display='none'; moon.style.display='block'; }
+      else if(theme === 'dark'){ root.setAttribute('data-theme','dark'); btn?.setAttribute('aria-pressed','true'); sun.style.display='block'; moon.style.display='none'; }
+      else { root.removeAttribute('data-theme'); btn?.setAttribute('aria-pressed','false'); // system
+        // set icon based on current computed scheme
+        const isDark = matchMedia('(prefers-color-scheme: dark)').matches; sun.style.display = isDark ? 'block' : 'none'; moon.style.display = isDark ? 'none' : 'block';
+      }
+      // update theme-color to current bg
+      const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+      if(metaTheme) metaTheme.setAttribute('content', bg || '#0b0b0b');
+    }
+
+    // init
+    const saved = localStorage.getItem(THEME_KEY); // 'light' | 'dark' | null
+    applyTheme(saved);
+
+    // toggle handler (light <-> dark)
+    btn?.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const next = current === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    });
+
+    // respond to system changes if user is in auto (no data-theme)
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if(!root.getAttribute('data-theme')) applyTheme(null);
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Get 5 Stars",
+    "url": "https://get5stars.ca",
+    "areaServed": "Toronto, Ontario",
+    "priceRange": "$$",
+    "email": "hello@get5stars.ca",
+    "description": "QR review cards + AI-drafted replies by email + nightly digest. $500 CAD, done in 90 minutes.",
+    "sameAs": ["https://instagram.com/get.5tars"]
+  }
+  </script>
+</body>
+</html>
