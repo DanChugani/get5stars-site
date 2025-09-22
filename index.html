@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Get 5 Stars — Turn happy customers into 5‑star Google reviews in 90 minutes</title>
-  <meta name="description" content="QR review cards + AI-drafted email replies + a nightly digest. Flat $500 CAD. Toronto-based, done in one session." />
+  <title>Get 5 Stars - Great service. 3.6 stars.</title>
+  <meta name="description" content="Buyers see the gap. We close it with fresh, authentic reviews - no incentives, fully Google-safe." />
   <meta id="theme-color" name="theme-color" content="#0b0b0b" />
 
   <!-- OpenGraph / Social -->
-  <meta property="og:title" content="Get 5 Stars — Reviews on Autopilot" />
-  <meta property="og:description" content="QR review cards + AI-drafted replies by email + nightly digest. $500 CAD, done in 90 minutes." />
+  <meta property="og:title" content="Get 5 Stars - Great service. 3.6 stars." />
+  <meta property="og:description" content="Buyers see the gap. We close it with fresh, authentic reviews - no incentives, fully Google-safe." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://get5stars.ca" />
   <meta property="og:image" content="https://get5stars.ca/og-preview.png" />
 
   <style>
-    /* Modern minimalist system — Apple HIG + Laws of UX */
+    /* Modern minimalist system - Apple HIG + Laws of UX */
 
     /* Spacing / misc */
     :root { --space-1: 8px; --space-2: 12px; --space-3: 16px; --space-4: 20px; --space-5: 24px; --space-6: 32px; --space-7: 40px; --space-8: 56px; --space-9: 72px; --radius: 16px; --shadow: 0 8px 40px rgba(0,0,0,.18); --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
@@ -44,7 +44,7 @@
     header{position:sticky; top:0; backdrop-filter:saturate(160%) blur(8px); background:color-mix(in oklab, var(--bg) 70%, transparent); border-bottom:1px solid var(--line); z-index:10}
     .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
     .logo{display:inline-flex; gap:10px; align-items:center; text-decoration:none; color:var(--text); font-weight:800; letter-spacing:.2px}
-    .mark{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--text);color:var(--accent-ink)}
+    .mark{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-weight:900}
     .nav a{color:var(--text); text-decoration:none; margin-left:16px}
     .nav a:focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:10px}
 
@@ -54,7 +54,7 @@
     .iconbtn:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
     .iconbtn svg{width:20px;height:20px}
 
-    /* Buttons — ≥44px, strong contrast */
+    /* Buttons - 44px+, strong contrast */
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;min-height:44px;min-width:44px;border-radius:14px;border:1px solid transparent;background:var(--text);color:var(--accent-ink);font-weight:800;letter-spacing:.2px;text-decoration:none}
     .btn:hover{filter:brightness(.95)}
     .btn.gold{background:var(--accent);color:var(--accent-ink)}
@@ -84,7 +84,8 @@
     section{padding:var(--space-8) 0; border-top:1px solid var(--line)}
     .section-title{font-size:clamp(22px,3.4vw,34px); margin:0 0 8px}
     .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-3)}
-    @media (max-width: 900px){ .grid3{grid-template-columns:1fr} }
+    .grid5{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:var(--space-3)}
+    @media (max-width: 900px){ .grid3{grid-template-columns:1fr} .grid5{grid-template-columns:1fr} }
     .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px}
     .card h3{margin:0 0 6px; font-size:18px}
     .muted{color:var(--muted)}
@@ -121,12 +122,13 @@
         <a href="#how">How it works</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
+        <a href="#compliance">Compliance</a>
         <button id="themeToggle" class="iconbtn" aria-label="Toggle light/dark mode" title="Toggle theme" aria-pressed="false">
           <!-- sun/moon icon swaps via CSS class -->
           <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <svg id="moonIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <a href="#book" class="btn gold" aria-label="Book setup for $500 CAD">Book setup</a>
+        <a href="#book" class="btn gold" aria-label="Start fixing your Google profile">Start fixing your Google profile</a>
       </nav>
     </div>
   </header>
@@ -135,115 +137,252 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Toronto • Local setup</p>
-          <h1>Modern reviews, minimal effort.</h1>
-          <p class="lead">We install a lightweight <strong>reviews flywheel</strong>: QR cards that drive Google reviews, <strong>AI‑drafted reply emails</strong> you can paste in seconds, and a <strong>nightly digest</strong>. All in one 90‑minute session.</p>
-          <div class="chiprow" aria-label="Key facts">
-            <span class="chip">90‑minute setup</span>
-            <span class="chip">Email‑only (no Slack)</span>
-            <span class="chip">50 QR cards included</span>
-            <span class="chip">Money‑back promise</span>
-          </div>
-          <div style="margin-top:var(--space-3); display:flex; gap:12px; flex-wrap:wrap">
-            <a class="btn gold" href="#book">Book the $500 setup</a>
-            <a class="btn ghost" href="#how">See how it works</a>
+          <h1>Great service. 3.6 stars.</h1>
+          <p class="lead">You're bleeding trust at first glance. Turn recent customers into recent Google reviews and have a reply ready in minutes no incentives, no gating, fully Google-safe.</p>
+          <div style="margin-top:var(--space-4)">
+            <a class="btn gold" href="#book">Start fixing your Google profile</a>
           </div>
         </div>
-        <div class="mock" aria-label="Preview of draft-reply email">
+        <div class="mock" aria-label="Google reviews showing the problem">
           <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-<pre>Subject: Draft reply to your new Google review (★★★★★)
-To: owner@yourbusiness.com
+          <div style="padding:16px; background:white; color:#333; border-radius:8px; margin-top:8px">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px">
+              <span style="font-weight:bold; font-size:18px">Your Business Name</span>
+              <div style="color:#fbbc04">★★★☆☆</div>
+              <span style="color:#666; font-size:14px">3.6</span>
+            </div>
+            <div style="background:#fff3cd; border:1px solid #ffeaa7; border-radius:4px; padding:8px; margin-bottom:16px; font-size:12px; color:#856404">
+              ⚠️ Last review: 4 months ago. Competitors are getting fresh reviews weekly.
+            </div>
+            <div style="border-bottom:1px solid #eee; padding-bottom:12px; margin-bottom:12px">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px">
+                <span style="font-weight:500">Sarah M.</span>
+                <span style="color:#666; font-size:12px">4 months ago</span>
+              </div>
+              <div style="color:#fbbc04; margin-bottom:4px">★★★★★</div>
+              <p style="margin:0; font-size:14px; color:#333">"Amazing pizza! Great service, will definitely come back."</p>
+              <div style="margin-top:6px; font-size:12px; color:#28a745">
+                ✓ Happy customer - but this was 4 months ago
+              </div>
+            </div>
+            <div style="border-bottom:1px solid #eee; padding-bottom:12px; margin-bottom:12px">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px">
+                <span style="font-weight:500">Mike R.</span>
+                <span style="color:#666; font-size:12px">6 months ago</span>
+              </div>
+              <div style="color:#fbbc04; margin-bottom:4px">★★★★☆</div>
+              <p style="margin:0; font-size:14px; color:#333">Good food, friendly staff. Recommend the pepperoni!</p>
+            </div>
+            <div style="border:1px solid #dc3545; border-radius:4px; padding:12px; background:#fff5f5">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px">
+                <span style="font-weight:500">Frustrated Customer</span>
+                <span style="color:#666; font-size:12px">8 months ago</span>
+              </div>
+              <div style="color:#dc3545; margin-bottom:4px">★★☆☆☆</div>
+              <p style="margin:0; font-size:14px; color:#333">Terrible experience. Waited 45 minutes, food was cold.</p>
+              <div style="margin-top:8px; padding:8px; background:#f8d7da; border-radius:4px; font-size:12px; color:#721c24; border-left:3px solid #dc3545">
+                <strong>⚠️ Still hurting your rating</strong> - No response from owner
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-Hi [Name],
-Here’s a polished reply you can paste:
-
-“Thank you so much for the 5‑star review! We’re thrilled you enjoyed your visit. If there’s anything else we can do, just let us know. — [Owner, Your Café]”
-
-Copy → get5stars.ca/copy?t=...
-Open Google Reviews → business.google.com/reviews
-</pre>
+    <section id="pain-bar">
+      <div class="container">
+        <h2 class="section-title">The problem isn't your service. It's your reviews.</h2>
+        <div class="grid3">
+          <div class="card">
+            <h3>Old reviews = closed sign.</h3>
+            <p class="muted">Last good review 90+ days ago? That's lost calls.</p>
+          </div>
+          <div class="card">
+            <h3>One bad day ≠ your brand.</h3>
+            <p class="muted">Reply in minutes with professional drafts and recover trust.</p>
+          </div>
+          <div class="card">
+            <h3>Stay Google-safe.</h3>
+            <p class="muted">Real customers only. No incentives. No review gating.</p>
+          </div>
+        </div>
+        <div style="margin-top:var(--space-4); text-align:center">
+          <a href="#compliance" class="btn ghost" style="font-size:14px">What makes us Google-safe?</a>
         </div>
       </div>
     </section>
 
     <section id="features">
       <div class="container">
-        <h2 class="section-title">What you get</h2>
+        <h2 class="section-title">What you get (today)</h2>
         <div class="grid3">
-          <div class="card"><h3>QR review cards</h3><p class="muted">Clean, branded table cards that open the Google review composer in one tap. 50 included.</p></div>
-          <div class="card"><h3>Draft replies by email</h3><p class="muted">Every new review triggers a concise, on‑brand reply sent to your inbox. Click copy, paste, done.</p></div>
-          <div class="card"><h3>Nightly digest</h3><p class="muted">A short end‑of‑day email with counts, average stars, and any low‑star items to fix tomorrow.</p></div>
+          <div class="card"><h3>Done-for-you setup</h3><p class="muted">90-minute install. Connect Google Business Profile, wire post-purchase asks (SMS/email), drop off 50 QR cards.</p></div>
+          <div class="card"><h3>Auto-draft replies</h3><p class="muted">Every review, a ready reply. New reviews hit your email with a brand-safe suggested response for fast owner approval.</p></div>
+          <div class="card"><h3>Simple habit loop</h3><p class="muted">Daily summary, weekly leaderboard. Keeps replies consistent and proof compounding, no extra tools to learn.</p></div>
         </div>
         <div style="margin-top:var(--space-4)" class="pipe" aria-label="Process diagram">
           <span class="pill">QR scan</span><span>→</span>
-          <span class="pill">Google review</span><span>→</span>
-          <span class="pill">Email draft</span><span>→</span>
-          <span class="pill">Owner posts</span><span>→</span>
-          <span class="pill">5‑star growth</span>
+          <span class="pill">Write review</span><span>→</span>
+          <span class="pill">Draft reply</span><span>→</span>
+          <span class="pill">Owner approves</span><span>→</span>
+          <span class="pill">Stars grow</span>
         </div>
       </div>
     </section>
 
     <section id="how">
       <div class="container">
-        <h2 class="section-title">How it works</h2>
+        <h2 class="section-title">Fresh reviews, on repeat - without cutting corners.</h2>
         <div class="grid3">
-          <div class="card"><h3>1) 10‑min kickoff</h3><p class="muted">Tone, signature, and where to send emails.</p></div>
-          <div class="card"><h3>2) QR setup</h3><p class="muted">We generate your Google link and order 50 cards.</p></div>
-          <div class="card"><h3>3) Automate replies</h3><p class="muted">Our AI watches for new reviews → sends you ready replies.</p></div>
-          <div class="card"><h3>4) Nightly summary</h3><p class="muted">Daily email with counts, average, and flags.</p></div>
-          <div class="card"><h3>5) Handoff</h3><p class="muted">Short SOP + 7‑day support. No extra software needed.</p></div>
-          <div class="card"><h3>Optional</h3><p class="muted">WhatsApp/Telegram alerts, multi‑location, monthly PDF.</p></div>
+          <div class="card"><h3>1. Connect your Google Business Profile</h3><p class="muted">Quick setup to link your existing Google listing with our review request system.</p></div>
+          <div class="card"><h3>2. Trigger post-purchase requests</h3><p class="muted">SMS/email sent after real transactions - no fake customers, no incentives.</p></div>
+          <div class="card"><h3>3. Respond in minutes</h3><p class="muted">Get alerts and use one-tap, tone-safe templates for professional responses.</p></div>
+        </div>
+        <div style="margin-top:var(--space-4); text-align:center">
+            <a class="btn gold" href="#book">Book your 90-minute setup</a>
         </div>
       </div>
     </section>
 
+    <section id="outcomes">
+      <div class="container">
+        <h2 class="section-title">Perfect for local businesses with great service</h2>
+        <div class="grid3">
+          <div class="card"><h3>More recent reviews</h3><p class="muted">Turn stale profiles into fresh proof. Get momentum within 30 days.</p></div>
+          <div class="card"><h3>Higher average rating</h3><p class="muted">Consistent authentic reviews naturally lift your star rating over time.</p></div>
+          <div class="card"><h3>More calls from Maps</h3><p class="muted">Better visibility without monthly ad spend. Your reputation works harder.</p></div>
+        </div>
+        <p style="text-align:center; margin-top:var(--space-4); color:var(--muted); font-style:italic">Ideal for cafés, salons, studios, clinics, home services, and multi-location retail</p>
+        <p class="muted" style="text-align:center; margin-top:var(--space-4); font-style:italic">Note: Real customers only. No incentives. No review gating.</p>
+      </div>
+    </section>
+
+    <section id="proof-strip" style="background:var(--elev); border-top:1px solid var(--line); border-bottom:1px solid var(--line)">
+      <div class="container">
+        <div class="grid3" style="padding:var(--space-4) 0">
+          <div style="text-align:center">
+            <div style="font-size:24px; font-weight:800; color:var(--accent)">4 months ago → 3 days ago</div>
+            <div class="muted" style="font-size:14px">Last review</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:24px; font-weight:800; color:var(--accent)">3.6 → 4.2</div>
+            <div class="muted" style="font-size:14px">Average rating (90 days)</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:24px; font-weight:800; color:var(--accent)">+22%</div>
+            <div class="muted" style="font-size:14px">Maps calls month over month</div>
+          </div>
+    </section>
+
     <section id="pricing">
       <div class="container">
-        <h2 class="section-title">Straightforward pricing</h2>
         <div class="pricewrap">
-          <div class="pricecard" aria-labelledby="price-title">
-            <div id="price-title" class="price">$500 <small>CAD • one‑time</small></div>
-            <div class="list" style="margin-top:14px">
-              <ul style="margin:0; padding-left:18px">
-                <li>50 QR review cards (print included)</li>
-                <li>Draft replies by email for each new review</li>
-                <li>Nightly digest (last 24h)</li>
-              </ul>
-              <ul style="margin:0; padding-left:18px">
-                <li>60–90 minute live setup</li>
-                <li>Owner‑tone templates (warm or formal)</li>
-                <li>Simple SOP + 7‑day support</li>
-              </ul>
+          <div class="pricecard" aria-labelledby="setup-title">
+            <h2 id="setup-title" style="margin:0 0 8px">$500 one-time setup</h2>
+            <div class="price">90 minutes <small>- done-for-you install</small></div>
+            <p style="margin:16px 0; font-weight:600">Complete Google-safe review engine. No monthly fees, no complex software.</p>
+            <ul style="margin:20px 0; padding-left:18px; line-height:1.6">
+              <li>Connect your Google Business Profile</li>
+              <li>Wire post-purchase SMS/email review requests</li>
+              <li>50 printed QR cards delivered</li>
+              <li>Auto-draft replies in your email/Slack</li>
+              <li>Daily summary + weekly leaderboard</li>
+              <li>7-day tune-up + guarantee (10+ reviews in 30 days)</li>
+            </ul>
+            <div id="book" style="margin-top:20px">
+              <a class="btn gold" href="mailto:hello@get5stars.ca?subject=Book%20$500%20Setup" style="width:100%; font-size:16px">Book your 90-minute setup</a>
             </div>
-            <div id="book" style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap">
-              <a class="btn gold" href="https://buy.stripe.com/REPLACE_WITH_YOUR_STRIPE_PAYMENT_LINK" target="_blank" rel="noopener" aria-label="Pay $500 CAD to book setup">Book the $500 setup</a>
-              <a class="btn ghost" href="mailto:hello@get5stars.ca?subject=Question%20about%20Get%205%20Stars" aria-label="Email us with a question">Ask a question</a>
-            </div>
-            <p class="muted" style="margin-top:10px; font-size:14px">Guarantee: If you don’t see clear review momentum within 30 days, we’ll optimize free or refund 50%.</p>
           </div>
         </div>
+        
+        <div style="margin-top:var(--space-8)">
+          <h3 style="margin:0 0 16px; font-size:22px">Optional add-ons (when you're ready to scale)</h3>
+          <p class="muted" style="margin:0 0 24px">Pick what you need, later.</p>
+          
+          <div class="grid3" style="gap:16px">
+            <div class="card" style="padding:16px">
+              <h4 style="margin:0 0 8px; font-size:16px">Auto-Posting & Social Syndication</h4>
+              <p class="muted" style="font-size:14px; margin:0">Turn great reviews into scheduled posts across your channels (Money-Flip style leverage).</p>
+            </div>
+            <div class="card" style="padding:16px">
+              <h4 style="margin:0 0 8px; font-size:16px">AI Reply Assistant Pro</h4>
+              <p class="muted" style="font-size:14px; margin:0">Brand-tuned responses, escalation rules, tone controls.</p>
+            </div>
+            <div class="card" style="padding:16px">
+              <h4 style="margin:0 0 8px; font-size:16px">Multi-Location Hub</h4>
+              <p class="muted" style="font-size:14px; margin:0">Routing, role-based access, per-location reporting.</p>
+            </div>
+            <div class="card" style="padding:16px">
+              <h4 style="margin:0 0 8px; font-size:16px">Integrations</h4>
+              <p class="muted" style="font-size:14px; margin:0">POS/CRM/Zapier webhooks for exact post-purchase triggers.</p>
+            </div>
+            <div class="card" style="padding:16px">
+              <h4 style="margin:0 0 8px; font-size:16px">Advanced Reporting</h4>
+              <p class="muted" style="font-size:14px; margin:0">Trendlines, cohort lifts, location benchmarking.</p>
+            </div>
+            <div class="card" style="padding:16px">
+              <h4 style="margin:0 0 8px; font-size:16px">Priority SLA</h4>
+              <p class="muted" style="font-size:14px; margin:0">Faster support and guided playbooks.</p>
+            </div>
+          </div>
+        </div>
+        
+        <p class="muted" style="text-align:center; margin-top:var(--space-6); font-size:12px">Real customers only. No incentives. No review gating. Google-safe by design.</p>
       </div>
     </section>
 
     <section id="faq">
       <div class="container">
         <h2 class="section-title">FAQ</h2>
-        <details><summary>Do I need any extra tools?</summary><p>Nope! This service runs on email. If you later want WhatsApp/Telegram, we can add it.</p></details>
-        <details><summary>What do you need from me?</summary><p>Your Google review link (we can generate it) and a quick mail forward for review notifications.</p></details>
-        <details><summary>How fast is the setup?</summary><p>Most installs take 60–90 minutes. You’ll see your first draft reply the same day.</p></details>
-        <details><summary>Privacy & data</summary><p>We log only review text, star rating, and the suggested reply. No customer emails or phone numbers.</p></details>
+        <details><summary>Do you pay for reviews or use incentives?</summary><p>No. We don't do paid reviews, incentives, or review gating. Everything is Google-compliant.</p></details>
+        <details><summary>Is this heavy software to learn?</summary><p>No. It works through your existing email/Slack. No new platforms to master.</p></details>
+        <details><summary>How fast will we see momentum?</summary><p>Most owners get 10+ new reviews within 30 days. We guarantee results or optimize free/refund 50%.</p></details>
+        <details><summary>What if I have multiple locations?</summary><p>The $500 setup works for single locations. We have optional multi-location add-ons when you're ready to scale.</p></details>
+        <details><summary>Why one-time vs monthly subscriptions?</summary><p>We install a self-sustaining review engine that works without ongoing fees. Add optional power-ups later only if you want them.</p></details>
+      </div>
+    </section>
+
+    <section id="final-cta" style="background:var(--elev); border-top:1px solid var(--line)">
+      <div class="container" style="text-align:center; padding:var(--space-8) 0">
+        <h2 style="margin:0 0 16px">Make your good reputation visible - regularly.</h2>
+        <a class="btn gold" href="#book" style="font-size:18px; padding:16px 24px">Book your 90-minute setup</a>
       </div>
     </section>
   </main>
 
+  <section id="compliance" style="background:var(--card); border-top:1px solid var(--line); padding:var(--space-3) 0">
+    <div class="container" style="text-align:center">
+      <p class="muted" style="margin:0; font-size:12px">Requests are sent only after genuine customer interactions. No incentives. No review gating. Designed to comply with Google's policies.</p>
+    </div>
+  </section>
+
   <footer>
-    <div class="container" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between">
-      <div>© <span id="year"></span> get5stars.ca • Toronto, Ontario</div>
-      <div style="display:flex; gap:14px; align-items:center">
-        <a href="mailto:hello@get5stars.ca">hello@get5stars.ca</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://instagram.com/get.5stars" target="_blank" rel="noopener" aria-label="Open Instagram profile">Instagram</a>
+    <div class="container">
+      <div style="display:grid; grid-template-columns:1fr auto; gap:var(--space-6); align-items:start; padding:var(--space-6) 0">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:var(--space-3)">
+            <span class="mark" aria-hidden="true" style="width:24px; height:24px; font-size:14px">★</span>
+            <span style="font-weight:700; color:var(--text)">get5stars<span style="color:var(--accent)">.ca</span></span>
+          </div>
+          <p style="margin:0 0 var(--space-2); color:var(--muted); font-size:14px; max-width:40ch">Done-for-you, Google-safe review engine for local businesses.</p>
+          <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; font-size:14px">
+            <a href="#pricing" style="color:var(--muted); text-decoration:none">Pricing</a>
+            <a href="#compliance" style="color:var(--muted); text-decoration:none">Compliance</a>
+            <a href="#" style="color:var(--muted); text-decoration:none">Terms</a>
+            <a href="#" style="color:var(--muted); text-decoration:none">Privacy</a>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="margin-bottom:var(--space-2)">
+            <a href="mailto:hello@get5stars.ca" style="color:var(--text); text-decoration:none; font-weight:600">hello@get5stars.ca</a>
+          </div>
+          <div style="font-size:14px; color:var(--muted)">
+            <a href="https://instagram.com/get.5stars" target="_blank" rel="noopener" style="color:var(--muted); text-decoration:none">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--line); padding-top:var(--space-3); text-align:center; color:var(--muted); font-size:12px">
+        © <span id="year"></span> Get5stars. All rights reserved.
       </div>
     </div>
   </footer>
@@ -297,13 +436,13 @@ Open Google Reviews → business.google.com/reviews
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "Get 5 Stars",
+    "name": "Get5stars",
     "url": "https://get5stars.ca",
-    "areaServed": "Toronto, Ontario",
+    "areaServed": "Canada",
     "priceRange": "$$",
     "email": "hello@get5stars.ca",
-    "description": "QR review cards + AI-drafted replies by email + nightly digest. $500 CAD, done in 90 minutes.",
-    "sameAs": ["https://instagram.com/get.5tars"]
+    "description": "Fresh, authentic Google reviews without incentives. Policy-safe review management for businesses.",
+    "sameAs": ["https://instagram.com/get.5stars"]
   }
   </script>
 </body>
